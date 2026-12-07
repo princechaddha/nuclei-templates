@@ -11,6 +11,8 @@ on:
     # Weekly, Monday 04:00 UTC
     - cron: '0 4 * * 1'
   workflow_dispatch:
+  push:
+    branches: [test/wp-updater-e2e]
 
 permissions: {}
 
@@ -24,7 +26,7 @@ env:
 jobs:
   update:
     runs-on: ubuntu-latest
-    if: github.repository == 'projectdiscovery/nuclei-templates'
+    if: github.repository == 'princechaddha/nuclei-templates'
     permissions:
       contents: write
       pull-requests: write
